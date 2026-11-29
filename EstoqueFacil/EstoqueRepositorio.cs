@@ -28,5 +28,18 @@ namespace EstoqueFacil
         {
             return new List<Produto>(_produtos);
         }
+
+        // Remove um produto do estoque utilizando seu ID.
+        public bool Remover(int id)
+        {
+            var produto = BuscarPorId(id);
+
+            if (produto == null) // Se o produto não for encontrado, retorna false
+            {
+                return false;
+            }
+
+            return _produtos.Remove(produto); // Remove o produto da lista e retorna true se a remoção foi bem-sucedida
+        }
     }
 }
